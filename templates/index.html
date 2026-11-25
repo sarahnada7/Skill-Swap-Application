@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillSwap</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Icons&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;font-family:Roboto,sans-serif}
+body{background:#e9e1f0;display:flex;justify-content:center;align-items:center;min-height:100vh}
+#phone{width:390px;height:844px;max-height:100vh;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 20px 60px #0004;background:#fff}
+@media(max-width:430px){ #phone{width:100vw;height:100vh;border-radius:0}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;color:#4a2c80}
+.grad{background:linear-gradient(180deg,#BE67C9,#F28CAF);color:#fff}
+.ctr{align-items:center;text-align:center;padding:26px 24px;overflow:auto}
+.big{font-size:27px;margin:34px 0 22px;letter-spacing:.5px}.mid{font-size:31px;margin-top:8px}.sub{opacity:.8;margin:8px 0}
+.hero{width:236px;border-radius:12px}.logo{height:70px}
+.glass{background:rgba(255,255,255,.2);border-radius:20px;box-shadow:0 4px 14px #0002}
+.glass.t{padding:22px;margin:30px 0;opacity:.9;font-size:17px;line-height:1.6;width:100%}
+.wbtn,.pbtn{border:0;border-radius:18px;background:#fff;color:#8e24aa;font-weight:700;font-size:16px;padding:16px 28px;box-shadow:0 4px 10px #0003;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}
+.pbtn{width:100%}
+.card{padding:16px;width:100%;margin-top:14px}
+.gi{width:100%;background:rgba(255,255,255,.28);border:0;border-radius:14px;padding:16px;color:#fff;font-size:16px;margin-bottom:12px;outline:0}
+.gi::placeholder{color:#fff9}
+.fld{position:relative;display:flex;align-items:center;background:rgba(255,255,255,.28);border-radius:14px;margin:16px 0 0;padding:0 14px;width:100%}
+.fld small{position:absolute;top:-8px;left:18px;font-size:12px;opacity:.85}.fld .gi{background:none;margin:0}
+.pw{position:relative}.pw .eye{position:absolute;right:14px;top:14px;color:#fffc;cursor:pointer}
+.row{display:flex;gap:12px;width:100%}.sbtn{flex:1;background:rgba(0,0,0,.12);border:0;border-radius:12px;color:#fff;padding:12px;cursor:pointer}
+.lnk{background:none;border:0;color:#fff;font-size:13px;float:right;margin:0 0 16px;cursor:pointer}
+.reg{background:rgba(255,255,255,.25);border:0;border-radius:14px;color:#fff;font-weight:700;padding:14px 28px;margin-top:8px;cursor:pointer}
+.bk{background:none;border:0;color:inherit;cursor:pointer;display:flex}.top{align-self:flex-start;color:#fff;margin-bottom:6px}
+.bar{display:flex;align-items:center;gap:22px;padding:14px 16px;min-height:60px}.bar h2{font-size:21px;font-weight:500;flex:1}
+.body{flex:1;overflow:auto;padding:18px}
+.nav{display:flex;justify-content:space-around;background:#f3e6ff;padding:8px}.nav button{background:none;border:0;color:#9b72cf;padding:6px 18px;border-radius:16px;cursor:pointer}.nav .on{background:#dcc3fb;color:#4a2c80}
+.pink{background:#FFEFF4}.lilac{background:#FBF0FF}
+.search{display:flex;align-items:center;border:1.5px solid #d7bff7;background:#f6eeff;border-radius:14px;padding:6px 14px;margin:14px 0}.search input{flex:1;border:0;background:none;padding:10px 0;font-size:15px;outline:0;color:#4a2c80}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{height:150px;border:0;border-radius:18px;background:linear-gradient(160deg,#FDE3E3,#EEE8FF);box-shadow:0 3px 8px #0001;font-weight:700;font-size:16px;color:#4a2c80;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.ci{width:62px;height:62px;border-radius:50%;background:#D9B8FA;color:#fff;display:flex;align-items:center;justify-content:center}.ci .material-icons{font-size:32px}
+h3.t{font-size:23px;font-weight:700}h4{font-size:16px;margin:16px 0 8px}
+.item{display:flex;align-items:center;gap:14px;background:#FAE6FF;border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 3px 6px #0002;cursor:pointer;color:#222}
+.item b{font-size:18px;display:block}.item small{color:#8e44ad}.av{width:60px;height:60px;border-radius:50%;object-fit:cover;background:#e8d6fb}.av.s{width:42px;height:42px}
+.dot{position:relative}.dot i{position:absolute;right:2px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#4caf50;border:2px solid #fff}
+.chat{background:#D67DF0;color:#fff;gap:12px;padding:8px 14px}.chat div{flex:1}.chat small{opacity:.85;font-size:12px}.chat .g{color:#e53935;font-weight:700;font-size:22px;background:none;border:0;cursor:pointer}.chat button{color:#fff}
+.msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;background:#FFEFF3}
+.b{max-width:80%;padding:12px 16px;border-radius:20px;font-size:15px;color:#222;background:#FBE4EC;align-self:flex-start}.b.me{background:#CF7FEA;align-self:flex-end}
+.cin{display:flex;padding:8px 14px;background:#fff}.cin input{flex:1;border:0;outline:0;font-size:16px}.snd{background:none;border:0;color:#CF7FEA;cursor:pointer}
+.pbar{background:#6A4C9C;color:#222;border-radius:0 0 26px 26px}
+.ibox{background:#fff;border-radius:14px;padding:14px;width:100%;border:0;font-size:16px;color:#222;outline:0;resize:none}
+.skb{background:#F3E4FF;border-radius:22px;padding:14px;min-height:110px;position:relative;box-shadow:0 3px 6px #0001}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:9px 14px;margin:0 8px 8px 0;font-size:14px;color:#333;box-shadow:0 1px 3px #0002;cursor:pointer}.chip.on{background:#EBD2FB}
+.skb .ed{position:absolute;right:14px;bottom:10px;color:#6a3fb0;cursor:pointer}
+.round{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer}
+.dim{position:absolute;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{background:#EFE5F8;border-radius:26px;padding:24px;width:100%}.dlg h3{color:#6a3fb0;font-size:24px;margin-bottom:18px}
+.dlg input{width:100%;padding:16px;border:1px solid #555;background:none;margin:8px 0 22px;font-size:16px}
+.acts{display:flex;justify-content:flex-end;gap:22px;align-items:center}.acts a{color:#6a3fb0;cursor:pointer}.acts b{background:#6A4C9C;color:#fff;padding:14px 38px;border-radius:24px;cursor:pointer}
+.save{background:#4F2F8A;color:#fff;border:0;border-radius:24px;padding:14px 32px;font-size:16px;cursor:pointer;display:block;margin:20px auto}
+.set{display:flex;align-items:center;gap:26px;padding:16px 8px;font-size:17px;color:#222;cursor:pointer}.set .material-icons{color:#6a3fb0}.set span:nth-child(2){flex:1}
+.sw{width:50px;height:30px;border-radius:15px;background:#c7a8ea;position:relative}.sw i{position:absolute;top:3px;right:4px;width:24px;height:24px;border-radius:50%;background:#6a3fb0}.sw.off i{right:auto;left:4px;background:#fff}
+hr{border:0;border-top:1px solid #d9c4ee;margin:6px 0}
+.white{background:#fff}.vcard{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 12px #0003;color:#222}
+.vcard p{display:flex;gap:12px;margin:14px 0}.vcard .material-icons{color:#4caf50}
+.up{background:#7E57C2;color:#fff;border:0;border-radius:22px;padding:16px 28px;font-weight:700;font-size:16px;cursor:pointer;margin:auto}
+.adm{background:#D7B3FF;color:#4a2c80}.mu{background:#9C27B0;color:#fff}.peach{background:#FFEEE8}
+.tt{background:#EAE6FF;border-radius:22px;padding:30px 24px;display:flex;align-items:center;gap:26px;font-weight:700;font-size:20px;margin-bottom:18px;cursor:pointer}.tt span:nth-child(2){flex:1}
+.ur{background:#F5EFF8;border-radius:14px;padding:14px;display:flex;align-items:center;gap:14px;margin-bottom:14px;color:#222}.ur div{flex:1;word-break:break-all}.ur small{color:#555;font-size:14px}
+.ur button{background:none;border:0;cursor:pointer}.rv{background:#CE84D9;color:#5b2e91;border:0;border-radius:22px;padding:14px 22px;font-weight:500;cursor:pointer}
+#toast{position:absolute;left:20px;right:20px;bottom:80px;background:#333;color:#fff;border-radius:10px;padding:14px;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:9}#toast.show{opacity:1}
+</style></head><body><div id="phone"><div id="app"></div><div id="toast"></div></div>
+<script>
+const $=s=>document.querySelector(s),I=n=>`<span class="material-icons">${n}</span>`,app=h=>$('#app').innerHTML=h;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF=["Programming","Cooking","Photography","Design","Languages","Marketing","Writing","Painting","Mobile Development"];
+const CATS=[["Music","music_note"],["Photography","photo_camera"],["Cooking","restaurant"],["Painting","brush"],["Languages","language"],["Mobile Development","laptop"],["Programming","code"],["Design","palette"],["Marketing","campaign"],["Writing","edit"]];
+let me=null,stack=[],cur=null,poll=null,V={};
+async function api(u,m='GET',b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Something went wrong');return d}
+function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>t.className='',2600)}
+function go(n,a,rep){clearInterval(poll);if(cur&&!rep)stack.push(cur);cur={n,a};V[n](a)}
+function back(){clearInterval(poll);cur=stack.pop()||{n:'welcome'};V[cur.n](cur.a)}
+function tab(n){stack=[];go(n,null,true)}
+const A=u=>`<img class="av" src="${esc(u.avatar||'/static/img/profile_girl.png')}">`;
+const bar=(t,c='',r='')=>`<div class="bar ${c}"><button class="bk" onclick="back()">${I('arrow_back')}</button><h2>${t}</h2>${r}</div>`;
+const nav=a=>`<div class="nav">${[['explore','apps'],['chats','chat_bubble'],['profile','person'],['settings','settings']].map(([n,i])=>`<button class="${a==n?'on':''}" onclick="tab('${n}')">${I(i)}</button>`).join('')}</div>`;
+const eye=`<span class="material-icons eye" onclick="const i=this.parentNode.querySelector('input');i.type=i.type=='password'?'text':'password'">visibility</span>`;
+function pick(cb){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,256/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f.files[0])};f.click()}
+
+V.welcome=()=>app(`<div class="scr grad ctr"><img class="logo" src="/static/img/logo.png"><h1 class="big">The missing piece to your growth!</h1><img class="hero" src="/static/img/welcome.png"><div class="glass t">Your skills have value,<br>Swap them with people from all over the world.</div><button class="wbtn" onclick="${me?"tab('explore')":"go('login')"}">${I('arrow_forward')} on SkillSwap!</button></div>`);
+
+V.login=()=>{app(`<div class="scr grad ctr"><h1 class="mid">Welcome to <img src="/static/img/logo.png" style="height:56px;vertical-align:middle"></h1><p class="sub">Exchange skills and learn new ones!</p><img src="/static/img/people.png" style="height:115px;margin:8px"><div class="glass card"><input class="gi" id="em" type="email" placeholder="Email"><div class="pw"><input class="gi" id="pw" type="password" placeholder="Password">${eye}</div><button class="lnk" onclick="go('forgot')">Forgot password?</button><button class="pbtn" onclick="doLogin()">Log in</button><div class="row" style="margin-top:16px"><button class="sbtn" onclick="toast('Google sign-in is not available in this demo')"><b style="color:#ea4335">G</b> Google</button><button class="sbtn" onclick="toast('Facebook sign-in is not available in this demo')"><b style="color:#1877f2">f</b> Facebook</button></div></div><p class="sub" style="margin-top:22px">Don't have an account?</p><button class="reg" onclick="go('register')">Register here</button></div>`)};
+async function doLogin(){try{me=await api('/api/login','POST',{email:$('#em').value,password:$('#pw').value});toast('Login successful!');stack=[];go(me.is_admin?'admin':'explore',null,true)}catch(e){toast(e.message)}}
+
+V.register=()=>{let av='/static/img/profile_girl.png';app(`<div class="scr grad ctr" style="align-items:stretch"><button class="bk top" onclick="back()">${I('arrow_back')}</button><h1 class="mid" style="text-align:center">Join Skill Swap</h1><p class="sub" style="text-align:center">Create your account</p><img id="rav" class="av" style="width:124px;height:124px;align-self:center;margin:14px;cursor:pointer" src="${av}" onclick="pick(d=>{window.RAV=d;$('#rav').src=d})"><label class="fld"><small>Full Name</small>${I('person')}<input class="gi" id="fn" placeholder="Full Name"></label><label class="fld"><small>Email</small>${I('email')}<input class="gi" id="em" type="email" placeholder="Email"></label><label class="fld pw"><small>Password</small>${I('lock')}<input class="gi" id="pw" type="password" placeholder="Password">${eye}</label><label class="fld pw"><small>Confirm Password</small>${I('lock')}<input class="gi" id="cp" type="password" placeholder="Confirm Password">${eye}</label><button class="pbtn" style="margin-top:26px" onclick="doReg()">Register</button></div>`);window.RAV=null};
+async function doReg(){try{me=await api('/api/register','POST',{full_name:$('#fn').value,email:$('#em').value,password:$('#pw').value,confirm:$('#cp').value,avatar:window.RAV});toast('Registration successful!');stack=[];go('explore',null,true)}catch(e){toast(e.message)}}
+
+V.forgot=()=>app(`<div class="scr grad ctr"><button class="bk top" onclick="back()">${I('arrow_back')}</button><img class="logo" src="/static/img/logo.png"><h1 class="mid" style="font-size:29px;margin-top:20px">Forgot Your Password?</h1><p class="sub">Don't worry, we'll help you get back in!</p><div class="glass" style="padding:14px;margin:14px"><img src="/static/img/forget.png" style="height:100px"></div><h3 class="t" style="align-self:flex-start;margin:8px 0">Enter Your Email</h3><input class="gi" id="em" type="email"><div id="st"><p class="sub">We'll send a 6-digit code to your email to verify your account.</p><button class="pbtn" style="width:auto;margin:14px auto" onclick="sendCode()">Send Code</button></div></div>`);
+async function sendCode(){try{await api('/api/forgot','POST',{email:$('#em').value});toast('Code sent! (Demo: look in the terminal running app.py)');$('#st').innerHTML=`<input class="gi" id="cd" placeholder="6-digit code"><div class="pw"><input class="gi" id="np" type="password" placeholder="New password">${eye}</div><button class="pbtn" onclick="doReset()">Reset password</button>`}catch(e){toast(e.message)}}
+async function doReset(){try{await api('/api/reset','POST',{email:$('#em').value,code:$('#cd').value,password:$('#np').value});toast('Password changed, you can log in now');stack=[];go('login',null,true)}catch(e){toast(e.message)}}
+
+V.explore=()=>{app(`<div class="scr pink">${bar('Explore Categories')}<div class="body"><h3 class="t">Find Your Skill</h3><div class="search"><input id="q" placeholder="Search for skills (e.g., Music, Coo..." oninput="filt()">${I('search')}</div><div class="grid" id="gr"></div></div>${nav('explore')}</div>`);filt()};
+function filt(){const q=($('#q')?.value||'').toLowerCase();$('#gr').innerHTML=CATS.filter(c=>c[0].toLowerCase().includes(q)).map(c=>`<button class="tile" onclick="go('people','${c[0]}')"><div class="ci">${I(c[1])}</div>${c[0]}</button>`).join('')}
+V.people=async s=>{app(`<div class="scr pink">${bar(esc(s))}<div class="body" id="ls"></div></div>`);try{const l=await api('/api/people?skill='+encodeURIComponent(s));$('#ls').innerHTML=l.length?l.map(u=>`<div class="item" onclick="go('chat',${u.id})">${A(u)}<div style="flex:1"><b>${esc(u.full_name)} ${u.vip?'✨':''}</b><small>${esc(u.description||u.status)}</small></div>${I('chevron_right')}</div>`).join(''):'<p style="text-align:center;margin-top:40px">No one is offering this skill yet.</p>'}catch(e){toast(e.message)}};
+
+V.chats=async()=>{app(`<div class="scr pink">${bar('Messages','white')}<div class="body"><h3 class="t" style="text-align:center;color:#D68AE8;font-size:30px;margin-bottom:18px">My Chats <img src="/static/img/chat.png" style="height:44px;vertical-align:middle"></h3><div id="ls"></div><img src="/static/img/logo.png" style="display:block;height:60px;margin:30px auto"></div>${nav('chats')}</div>`);try{const l=await api('/api/chats');$('#ls').innerHTML=l.length?l.map(u=>`<div class="item" onclick="go('chat',${u.id})"><div class="dot">${A(u)}${u.online?'<i></i>':''}</div><div style="flex:1"><b>${esc(u.full_name)}</b><small>${u.status}</small></div>${I('chevron_right')}</div>`).join(''):'<p style="text-align:center">No conversations yet. Explore categories to find someone!</p>'}catch(e){toast(e.message)}};
+
+V.chat=async id=>{app(`<div class="scr" style="background:#FFEFF3"><div class="bar chat" id="ch"></div><div class="msgs" id="ms"></div><div class="cin"><input id="mi" placeholder="Write a message..." onkeydown="if(event.key=='Enter')send()"><button class="snd" onclick="send()">${I('send')}</button></div></div>`);
+ window.send=async()=>{const i=$('#mi'),t=i.value.trim();if(!t)return;i.value='';try{await api('/api/messages/'+id,'POST',{text:t});draw()}catch(e){toast(e.message)}};
+ window.rep=()=>{const r=prompt('Reason for reporting this user (e.g. Spam):');if(r)api('/api/report','POST',{user_id:id,reason:r}).then(()=>toast('Report sent')).catch(e=>toast(e.message))};
+ const draw=async()=>{try{const d=await api('/api/messages/'+id),m=$('#ms'),n=m.children.length;$('#ch').innerHTML=`<button class="bk" onclick="back()">${I('arrow_back')}</button>${A(d.user).replace('class="av"','class="av s"')}<div><b style="font-weight:500;font-size:17px">${esc(d.user.full_name)}</b><br><small>${d.user.status}</small></div><button class="g" onclick="window.open('https://meet.google.com/new','_blank')">G</button><button class="bk" onclick="toast('Calendar scheduling is coming soon')">${I('event')}</button><button class="bk" onclick="rep()">${I('flag')}</button>`;m.innerHTML=d.messages.map(x=>`<div class="b ${x.mine?'me':''}">${esc(x.text)}</div>`).join('');if(d.messages.length!=n)m.scrollTop=m.scrollHeight}catch(e){}};
+ await draw();poll=setInterval(draw,3000)};
+
+V.profile=async()=>{let p;try{p=await api('/api/me')}catch(e){return toast(e.message)}me=p;
+ const chips=(k)=>p[k].map((s,i)=>`<span class="chip">${esc(s)} <span class="material-icons" style="font-size:18px;color:#6a3fb0" onclick="p_rm('${k}',${i})">cancel</span></span>`).join('');
+ const draw=()=>{app(`<div class="scr lilac"><div class="bar pbar"><button class="bk" onclick="back()">${I('arrow_back')}</button><h2 style="text-align:center;margin-right:40px">My Profile</h2></div><div class="body" style="padding-top:8px"><div style="text-align:center"><img class="av" style="width:128px;height:128px" src="${esc(p.avatar||'/static/img/profile_girl.png')}"><div style="display:flex;gap:16px;justify-content:center;margin:12px"><button class="round" style="background:#FDE0E0;color:#e53935" onclick="p_av('/static/img/profile_girl.png')">${I('close')}</button><button class="round" style="background:#E5D9F2;color:#6a3fb0" onclick="pick(p_av)">${I('collections')}</button><button class="round" style="background:#DDF0DD;color:#4caf50" onclick="pick(p_av)">${I('add')}</button></div></div><h4>Full Name</h4><input class="ibox" value="${esc(p.full_name)}" oninput="p.full_name=this.value"><h4>Description</h4><textarea class="ibox" rows="3" oninput="p.description=this.value">${esc(p.description)}</textarea><h4>Skills I'm exchanging</h4><div class="skb">${chips('exchange')}<span class="material-icons ed" onclick="dlg('exchange')">edit</span></div><h4>Skills I want to learn</h4><div class="skb" style="background:#EDE3F9">${chips('learn')}<span class="material-icons ed" onclick="dlg('learn')">edit</span></div><button class="save" onclick="p_save()">Save</button></div>${nav('profile')}</div>`)};
+ window.p=p;window.p_av=d=>{p.avatar=d;draw()};window.p_rm=(k,i)=>{p[k].splice(i,1);draw()};
+ window.p_save=async()=>{try{me=await api('/api/profile','PUT',{full_name:p.full_name,description:p.description,avatar:p.avatar,exchange:p.exchange,learn:p.learn});toast('Profile saved')}catch(e){toast(e.message)}};
+ window.dlg=k=>{const sel=new Set(p[k]),all=[...new Set([...DEF,...p[k]])];window.tog=s=>{sel.has(s)?sel.delete(s):sel.add(s);$('#cl').innerHTML=cl()};const cl=()=>all.map(s=>`<span class="chip ${sel.has(s)?'on':''}" onclick="tog('${esc(s).replace(/'/g,"\\'")}')">${sel.has(s)?'✓ ':''}${esc(s)}</span>`).join('');
+  $('.scr').insertAdjacentHTML('beforeend',`<div class="dim" id="dm"><div class="dlg"><h3>Edit Skills I'm ${k=='exchange'?'exchanging':'learning'}</h3><div id="cl">${cl()}</div><input id="ns" placeholder="Add a skill"><div class="acts"><a onclick="$('#dm').remove()">Cancel</a><b onclick="const v=$('#ns').value.trim();if(v)sel_add(v);p['${k}']=[...window.SEL];$('#dm').remove();draw_()">OK</b></div></div></div>`);window.SEL=sel;window.sel_add=v=>sel.add(v);window.draw_=draw};draw()};
+
+V.settings=()=>app(`<div class="scr lilac">${bar('Settings','white')}<div class="body"><h3 style="font-size:20px;margin:6px 8px;color:#111">Account</h3><div class="set" onclick="setLoc()">${I('place')}<span>Set Location: ${esc(me.location||'Not set')}</span></div><div class="set" onclick="chPw()">${I('lock')}<span>Change Password</span></div><div class="set" onclick="go('vip')">${I('star')}<span>Go Pro</span></div>${me.is_admin?`<div class="set" onclick="go('admin')">${I('admin_panel_settings')}<span>Admin Dashboard</span></div>`:''}<hr><h3 style="font-size:20px;margin:6px 8px;color:#111">App Settings</h3><div class="set" onclick="this.querySelector('.sw').classList.toggle('off')">${I('notifications')}<span>Notifications</span><div class="sw"><i></i></div></div><div class="set">${I('language')}<span>Language: English</span></div><div class="set" onclick="toast('SkillSwap: Learn, Teach & Connect')">${I('info_outline')}<span>About</span></div><hr><div class="set" onclick="logout()">${I('logout')}<span>Logout</span></div><div class="set" onclick="delAcc()"><span class="material-icons" style="color:#ff5252">delete</span><span>Delete Account</span></div></div>${nav('settings')}</div>`);
+async function setLoc(){const l=prompt('Your location (city):',me.location||'');if(l===null)return;try{me=await api('/api/profile','PUT',{location:l});V.settings()}catch(e){toast(e.message)}}
+async function chPw(){const o=prompt('Current password:');if(!o)return;const n=prompt('New password (8+ characters, with a number):');if(!n)return;try{await api('/api/password','POST',{old:o,new:n});toast('Password changed')}catch(e){toast(e.message)}}
+async function logout(){await api('/api/logout','POST');me=null;stack=[];go('welcome',null,true)}
+async function delAcc(){if(!confirm('Delete your account permanently?'))return;try{await api('/api/me','DELETE');me=null;stack=[];go('welcome',null,true)}catch(e){toast(e.message)}}
+
+V.vip=()=>app(`<div class="scr lilac">${bar('Go Pro','white')}<div class="body"><h3 class="t" style="font-size:24px;margin-bottom:16px">🌟 Become SkillSwap Pro!</h3><div class="vcard"><b>What you get:</b><p>${I('check_circle')}<span>✨ VIP badge on your profile</span></p><p>${I('check_circle')}<span>🚀 Appear first in results</span></p><p>${I('check_circle')}<span>📞 Unlimited conversations</span></p><h3 class="t" style="text-align:center;margin-top:24px;font-size:20px"><span style="color:#fbc02d">$</span> 1,350 DZD / month</h3></div></div><button class="up" style="margin-bottom:26px" onclick="upg()">★ Upgrade to Pro</button></div>`);
+async function upg(){try{await api('/api/vip','POST');toast('You are now a SkillSwap Pro member!')}catch(e){toast(e.message)}}
+
+V.admin=()=>app(`<div class="scr" style="background:#FDF1F4">${bar('Admin Dashboard','adm',`<button class="bk" onclick="logout()">${I('logout')}</button>`)}<div class="body"><div class="tt" onclick="go('ausers')">${I('person')}<span>Manage Users</span>${I('chevron_right')}</div><div class="tt" onclick="go('areports')">${I('report')}<span>Manage Reports</span>${I('chevron_right')}</div></div></div>`);
+V.ausers=async()=>{app(`<div class="scr peach">${bar('Manage Users','mu')}<div class="body" id="ls"></div></div>`);try{const l=await api('/api/admin/users');$('#ls').innerHTML=l.map(u=>`<div class="ur">${I('person')}<div style="${u.banned?'opacity:.45':''}">${esc(u.full_name)}<br><small>${esc(u.email)}</small></div><button onclick="adm('ban',${u.id})" style="color:#ff9800">${I('block')}</button><button onclick="adm('del',${u.id})" style="color:#f44336">${I('delete')}</button></div>`).join('')}catch(e){toast(e.message)}};
+async function adm(a,i){try{if(a=='del'){if(!confirm('Delete this user?'))return;await api('/api/admin/users/'+i,'DELETE')}else await api('/api/admin/users/'+i+'/ban','POST');V.ausers()}catch(e){toast(e.message)}}
+V.areports=async()=>{app(`<div class="scr peach">${bar('Manage Reports','mu')}<div class="body" id="ls"></div></div>`);try{const l=await api('/api/admin/reports');$('#ls').innerHTML=l.length?l.map(r=>`<div class="ur"><span class="material-icons" style="color:#f44336;font-size:34px">report</span><div>${esc(r.reporter)} reported ${esc(r.reported)}<br><small>Reason: ${esc(r.reason)}</small></div><button class="rv" onclick="rev(${r.id})">Review</button></div>`).join(''):'<p style="text-align:center">No open reports.</p>'}catch(e){toast(e.message)}};
+async function rev(i){try{await api('/api/admin/reports/'+i+'/review','POST');toast('Report marked as reviewed');V.areports()}catch(e){toast(e.message)}}
+
+api('/api/me').then(u=>{me=u;if(u)go(u.is_admin?'admin':'explore');else go('welcome')}).catch(()=>go('welcome'));
+</script></body></html>
